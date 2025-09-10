@@ -92,16 +92,22 @@ class MahasiswaSyncJob implements ShouldQueue
                             $response_new = Curl::to($url_new)->get();
                             $response_new = json_decode($response_new, true);
 
-                            if (count($response_new) == 3) {
+                            if (is_array($response_new) && count($response_new) == 3) {
                                 // Email already used - update log and continue
                                 $log['EMAIL_USED'][$x] = $value->email . ' (' . $value->nim . ')';
-                            } else {
+                            } elseif (is_array($response_new) && isset($response_new[0]['id'])) {
                                 $update_data_mhs = Mahasiswa::where([
                                     ['nim', '=', $value->nim],
                                 ])->update([
                                     'user_moodle_id' => $response_new[0]['id'],
                                 ]);
                                 $log['TERISI'][$x] = $value->nim;
+                            } else {
+                                $log['FAILED'][$x] = [
+                                    'nim'   => $value->nim,
+                                    'email' => $value->email,
+                                    'raw'   => $response_new
+                                ];
                             }
                         } else {
                             $log['NOTFOUND'][$x] = $value->nim;
@@ -125,7 +131,11 @@ class MahasiswaSyncJob implements ShouldQueue
             ]);
         } catch (\Throwable $th) {
             Log::error('MahasiswaSyncJob failed: ' . $th->getMessage());
-
+            Log::warning('Moodle create_user response kosong', [
+                'nim' => $value->nim,
+                'email' => $value->email,
+                'response_raw' => $response_new
+            ]);
             $syncJob = SyncJob::where('job_id', $this->jobId)->first();
             if ($syncJob) {
                 $syncJob->update([

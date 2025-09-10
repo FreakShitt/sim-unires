@@ -188,7 +188,7 @@ class MahasiswaController extends Controller
                         $url_new = str_replace(" ", "%20", $serverurl_new . $params_new . $restformat_new);
                         $response_new = Curl::to($url_new)->get();
                         $response_new = json_decode($response_new, true);
-
+                        
                         if (count($response_new) == 3) {
                             return response()->json([
                                 "success" => false,

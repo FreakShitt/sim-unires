@@ -25,43 +25,45 @@ class LoginController extends Controller
                 'password' => 'required|string',
             ]);
 
-            $ssoName = null;
-
-            // Cari di Staff lokal
+            // cari di staff lokal
             $user = Staff::where('username', $request->username)->first();
             $localAuth = $user && Hash::check($request->password, $user->password);
 
             if ($localAuth) {
-                // Jika terautentikasi lokal -> cek role staff dulu
                 $roleData = $this->checkStaffRole($user);
                 if ($roleData) {
                     return $this->successLogin($request, $user->name, $roleData);
                 }
-                // jika tidak ada role staff -> lanjut ke cek resident / panitia di bawah
             } else {
-                // Jika tidak terautentikasi lokal -> coba SSO
+                // SSO
                 $response = Http::asForm()->post('https://sso.umy.ac.id/api/Authentication/Login', [
                     'username' => $request->username,
                     'password' => $request->password,
                 ]);
 
                 if (!$response->successful()) {
-
                     return $this->failedLogin();
                 }
 
                 $responseData = $response->json();
-                if ($responseData['code'] === 0) {
-                    # code...
+                $responseData = $responseData['code'];
+                // $responseData = 0;
+                if ($responseData === 0) {
+                    // cek resident
                     $roleData = $this->checkResidentRole($request->username);
-                    if ($roleData) {
-                        return $this->successLogin($request, $roleData->name, $roleData);
+                    if ($roleData->isNotEmpty()) {
+                        $ssoName = $roleData->first()->name;
+                        return $this->successLogin($request, $ssoName, $roleData);
                     }
-                    $checknimmhs = DB::table('v_mahasiswa')->where('email', $request->username)->first();
+
+                    // kalau bukan resident, cek panitia
+                    $checknimmhs = DB::table('v_mahasiswa')
+                        ->where('email', $request->username)
+                        ->first();
+
                     if (!$checknimmhs) {
-                        // tidak ada di v_mahasiswa -> gagal
                         return $this->failedLogin();
-                    } 
+                    }
 
                     $roleData = $this->checkPanitiaRole($checknimmhs->nim);
                     if ($roleData) {
@@ -70,12 +72,13 @@ class LoginController extends Controller
                 }
             }
 
-            // semua cek gagal
             return $this->failedLogin();
         } catch (\Throwable $th) {
+            Log::info('Error login: ' . $th->getMessage());
             return $this->failedLogin();
         }
     }
+
 
     private function checkStaffRole($user)
     {
@@ -110,8 +113,11 @@ class LoginController extends Controller
                 'ro.id as role_id',
                 'ro.name as role_name',
                 'm.nama as name',
-                'u.id as usroh_id'
-            )->first();
+                'u.id as usroh_id',
+                'ta.id as tahun_ajaran_id',
+                'ta.tahun_ajaran as tahun_ajaran'
+            )
+            ->get();
     }
 
     private function checkPanitiaRole($username)
@@ -142,19 +148,39 @@ class LoginController extends Controller
 
     private function successLogin(Request $request, $name, $roleData)
     {
-        $userData = [
-            'name' => $name,
-            'role_id' => $roleData->role_id,
-            'role_name' => $roleData->role_name,
-            'is_logged_in' => true
-        ];
+        // kalau roleData adalah collection (resident)
+        if ($roleData instanceof \Illuminate\Support\Collection) {
+            if ($roleData->isEmpty()) {
+                return $this->failedLogin();
+            }
 
-        if (isset($roleData->usroh_id)) {
-            $userData['usroh_id'] = $roleData->usroh_id;
-        }
+            $role = $roleData->first();
 
-        if (isset($roleData->pembinaan_softskill_ids)) {
-            $userData['pembinaan_softskill_ids'] = $roleData->pembinaan_softskill_ids;
+            $userData = [
+                'name' => $name,
+                'role_id' => $role->role_id,
+                'role_name' => $role->role_name,
+                'is_logged_in' => true,
+                'usroh_list' => $roleData->map(function ($item) {
+                    return [
+                        'usroh_id' => $item->usroh_id,
+                        'tahun_ajaran_id' => $item->tahun_ajaran_id,
+                        'tahun_ajaran' => $item->tahun_ajaran
+                    ];
+                })->toArray()
+            ];
+        } else {
+            // kalau roleData adalah object tunggal (staff / panitia)
+            $userData = [
+                'name' => $name,
+                'role_id' => $roleData->role_id,
+                'role_name' => $roleData->role_name,
+                'is_logged_in' => true,
+            ];
+
+            if (isset($roleData->pembinaan_softskill_ids)) {
+                $userData['pembinaan_softskill_ids'] = $roleData->pembinaan_softskill_ids;
+            }
         }
 
         $request->session()->put('user_data', $userData);
@@ -165,6 +191,7 @@ class LoginController extends Controller
             'redirect_url' => route('dashboard'),
         ], 200);
     }
+
 
 
     private function failedLogin()

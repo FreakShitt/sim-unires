@@ -131,12 +131,13 @@ class MasterController extends Controller
                 ->where('jenis_kelamin', $request->Gender)
                 ->get();
         } else {
+            $usrohIds = collect(session('user_data')['usroh_list'])->pluck('usroh_id');
             $usroh = Usroh::select('usroh', 'v_usroh.id')
                 ->join('v_lantai', 'v_usroh.lantai_id', '=', 'v_lantai.id')
                 ->join('v_gedung', 'v_lantai.gedung_id', '=', 'v_gedung.id')
                 ->where('v_gedung.tahun_ajaran_id', $request->Angkatan_Id)
                 ->where('jenis_kelamin', $request->Gender)
-                ->where('v_usroh.id', session('user_data')['usroh_id'])
+                ->whereIn('v_usroh.id', $usrohIds)
                 ->get();
         }
 
