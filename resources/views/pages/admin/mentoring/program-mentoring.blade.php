@@ -346,7 +346,7 @@
                 },
                 {
                     field: "Jumlah_Pertemuan",
-                    title: "Jumlah Pertemuan",
+                    title: "Jumlah Target",
                     headerAttributes: {
                         style: "text-align: center"
                     }

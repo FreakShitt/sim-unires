@@ -260,6 +260,20 @@
                     }
                 },
                 {
+                    field: "usroh",
+                    title: "Usroh",
+                    headerAttributes: {
+                        style: "text-align: center"
+                    }
+                },
+                {
+                    field: "role_name",
+                    title: "Role",
+                    headerAttributes: {
+                        style: "text-align: center"
+                    }
+                },
+                {
                     field: "user_moodle_id",
                     title: "User Moodle id",
                     headerAttributes: {
@@ -297,9 +311,6 @@
                 }
             ],
             toolbar: [{
-                name: "create",
-                text: "Tambah Data"
-            }, {
                 template: kendo.template($("#template").html())
             }],
             dataBinding: function() {

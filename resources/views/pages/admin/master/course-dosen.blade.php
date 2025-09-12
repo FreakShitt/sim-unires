@@ -448,9 +448,20 @@
                     filter: "contains",
                     dataTextField: "Nama",
                     dataValueField: "Dosen_Id",
-                    optionLabel: "--- Pilih Kelas ---",
-                    enabled: false,
-                    dataSource: []
+                    optionLabel: "--- Pilih Dosen ---",
+                    dataSource: {
+                        transport: {
+                            read: function(options) {
+                                $.ajax({
+                                    url: "{{ route('master.getDosenNew') }}",
+                                    dataType: "json",
+                                    success: function(res) {
+                                        options.success(res);
+                                    }
+                                })
+                            }
+                        }
+                    }
                 });
 
                 e.container.find('input[name="Course_Offered_Id"]').kendoDropDownList({
@@ -486,8 +497,7 @@
                 function updateClassDropdown(genderValue) {
                     var classDropdown = e.container.find('input[name="Index_Class_Id"]').data(
                         "kendoDropDownList");
-                    var dosenDropdown = e.container.find('input[name="Dosen_Id"]').data(
-                        "kendoDropDownList");
+
                     if (genderValue) {
                         classDropdown.enable(true);
                         classDropdown.setDataSource(new kendo.data.DataSource({
@@ -507,31 +517,11 @@
                             }
                         }));
 
-                        dosenDropdown.enable(true);
-                        dosenDropdown.setDataSource(new kendo.data.DataSource({
-                            transport: {
-                                read: function(options) {
-                                    $.ajax({
-                                        url: "{{ route('master.get-dosen') }}",
-                                        dataType: "json",
-                                        data: {
-                                            Gender: genderValue
-                                        },
-                                        success: function(res) {
-                                            options.success(res);
-                                        }
-                                    })
-                                }
-                            }
-                        }));
                     } else {
                         classDropdown.enable(false);
                         classDropdown.value("");
                         classDropdown.setDataSource([]);
 
-                        dosenDropdown.enable(false);
-                        dosenDropdown.value("");
-                        dosenDropdown.setDataSource([]);
                     }
                 }
 

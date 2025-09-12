@@ -349,8 +349,6 @@
                     },
                 },
                 pageSize: 10,
-                serverPaging: true,
-                serverSorting: true
             });
 
             detailRow.find(".usrohGrid").kendoGrid({
@@ -443,8 +441,6 @@
                     },
                 },
                 pageSize: 10,
-                serverPaging: true,
-                serverSorting: true
             });
             detailRow2.find(".mahasiswaGrid").kendoGrid({
                 dataSource: mahasiswaPresence,

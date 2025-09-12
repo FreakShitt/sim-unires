@@ -22,7 +22,7 @@ class DosenController extends Controller
 
     public function getDataDosen()
     {
-        $data = Dosen::select('Dosen_Id', 'Nama', 'NoHp', 'Mstr_Dosen.Gender', 'Name_Gender as GenderName', 'Email', 'Username', 'Password', 'Is_Umy')
+        $data = Dosen::select('Dosen_Id', 'Nama', 'NoHp', 'Mstr_Dosen.Gender', 'Name_Gender as GenderName', 'Email', 'Username', 'Password', 'Is_Umy', 'Dosen_Moodle_Id')
             ->join('Mstr_Gender', 'Mstr_Gender.Gender', '=', 'Mstr_Dosen.Gender')
             ->get();
         $no = 1;

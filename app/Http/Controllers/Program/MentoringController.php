@@ -263,6 +263,13 @@ class MentoringController extends Controller
                     $join->on('prk.nim', '=', DB::raw('mh.nim COLLATE utf8mb4_unicode_ci'))
                         ->where('prk.pembinaan_offered_detail_id', '=', $pembinaanOfferedDetailId);
                 })
+                ->join('v_usroh as vu', 'kr.usroh_id', '=', 'vu.id')
+                ->join('v_model_has_roles as vmhr', function ($join) {
+                    $join->on('v_resident.id', '=', 'vmhr.model_id')
+                        ->where('vmhr.model_type', 'App\Models\Resident');
+                })
+                ->join('v_roles as vrs', 'vrs.id', '=', 'vmhr.role_id')
+                ->where('vrs.name', 'Resident')
                 ->where('kr.usroh_id', $usrohId)
                 ->orderBy('mh.nama', 'ASC')
                 ->get();

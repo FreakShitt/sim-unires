@@ -842,8 +842,6 @@
                     }
                 },
                 pageSize: 10,
-                serverPaging: true,
-                serverSorting: true
             })
             detailRow.find(".programGrid").kendoGrid({
                 dataSource: programDetail,
@@ -919,7 +917,7 @@
                                 class: "btn-edit k-button"
                             }
                         }, {
-                            name: "customDelete",
+                            name: "customDeleteDetail",
                             iconClass: "k-icon k-i-close",
                             text: "",
                             click: hapusDataDetail,
@@ -1153,10 +1151,10 @@
                         },
                         width: "200px",
                         command: [{
-                            name: "customDelete",
+                            name: "customDeletePanitia",
                             iconClass: "k-icon k-i-close",
                             text: "",
-                            click: hapusDataDetail,
+                            click: hapusDataPanitia,
                             attributes: {
                                 title: "Hapus Data" // Tooltip
                             }
@@ -1269,8 +1267,8 @@
             var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
 
             var id = dataItem.Pembinaan_Softskill_Sesi_Id;
-            console.log(dataItem);
-            confirmIt(`Yakin ingin hapus Program ${dataItem.Nama_Sesi} ?`, () => {
+            console.log(dataItem.Nama_Sesi);
+            confirmIt(`Yakin ingin hapus ${dataItem.Nama_Sesi} ?`, () => {
                 $.ajax({
                     url: "{{ route('program.kegiatan.deleteKegiatanSesi') }}",
                     type: "POST",
@@ -1283,6 +1281,40 @@
                         if (res.success) {
                             showToast('success', res.message || 'Data berhasil dihapus!');
                             detailRow.find(".programGrid").data("kendoGrid")
+                                .dataSource.read();
+                        } else {
+                            showToast('error', res.message || "Gagal hapus data");
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Delete error:', xhr.responseText);
+                        showToast('error', "Gagal hapus data: " + error);
+                    }
+                });
+            });
+        }
+
+        function hapusDataPanitia(e) {
+            e.preventDefault();
+
+            var grid = $(e.currentTarget).closest(".k-grid").data("kendoGrid");
+            var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+            var id = dataItem.Pembinaan_Softskill_Panitia_Id;
+            console.log(dataItem);
+            confirmIt(`Yakin ingin hapus panitia ${dataItem.Nama} ?`, () => {
+                $.ajax({
+                    url: "{{ route('program.kegiatan.deletePanitiaSoftSkill') }}",
+                    type: "POST",
+                    data: {
+                        id: id,
+                        _token: "{{ csrf_token() }}"
+                    },
+                    dataType: "json",
+                    success: function(res) {
+                        if (res.success) {
+                            showToast('success', res.message || 'Data berhasil dihapus!');
+                            detailRow.find(".panitiaGrid").data("kendoGrid")
                                 .dataSource.read();
                         } else {
                             showToast('error', res.message || "Gagal hapus data");

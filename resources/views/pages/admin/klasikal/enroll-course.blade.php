@@ -402,8 +402,6 @@
                     },
                 },
                 pageSize: 10,
-                serverPaging: true,
-                serverSorting: true
             });
 
             detailRow.find(".usrohGrid").kendoGrid({
@@ -457,10 +455,6 @@
                 dataBinding: function() {
                     record = (this.dataSource.page() - 1) * this.dataSource.pageSize();
                 },
-                toolbar: [{
-                    name: "create",
-                    text: "Tambah Data",
-                }],
                 noRecords: true,
                 sortable: true,
                 pageable: {

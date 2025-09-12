@@ -111,6 +111,13 @@ class KlasikalController extends Controller
                 $join->on(DB::raw('mse.nim COLLATE utf8mb4_unicode_ci'), '=', DB::raw('vm.nim COLLATE utf8mb4_unicode_ci'))
                     ->on('mse.Course_Offered_Id', '=', 'Mstr_Course_Offered.Course_Offered_Id');
             })
+            ->join('v_usroh as vu', 'vk.usroh_id', '=', 'vu.id')
+            ->join('v_model_has_roles as vmhr', function ($join) {
+                $join->on('vr.id', '=', 'vmhr.model_id')
+                    ->where('vmhr.model_type', 'App\Models\Resident');
+            })
+            ->join('v_roles as vrs', 'vrs.id', '=', 'vmhr.role_id')
+            ->where('vrs.name', 'Resident')
             ->where('Mstr_Course_Offered.Course_Offered_Id', $request->Course_Offered_Id)
             ->where('vr.tahun_ajaran_id', $request->Angkatan_Id)
             ->where('vr.status_resident', 1)
@@ -311,6 +318,13 @@ class KlasikalController extends Controller
                     ->join('v_kamar as vk', 'vk.usroh_id', '=', 'uoc.Usroh_Id')
                     ->join('v_resident as vr', 'vr.kamar_id', '=', 'vk.id')
                     ->join('v_mahasiswa as vm', 'vm.id', '=', 'vr.mahasiswa_id')
+                    ->join('v_usroh as vu', 'vk.usroh_id', '=', 'vu.id')
+                    ->join('v_model_has_roles as vmhr', function ($join) {
+                        $join->on('vr.id', '=', 'vmhr.model_id')
+                            ->where('vmhr.model_type', 'App\Models\Resident');
+                    })
+                    ->join('v_roles as vrs', 'vrs.id', '=', 'vmhr.role_id')
+                    ->where('vrs.name', 'Resident')
                     ->where('Mstr_Course_Offered.Course_Offered_Id', $request->Course_Offered_Id)
                     ->where('vr.tahun_ajaran_id', $request->Angkatan_Id)
                     ->where('vr.status_resident', 1)
@@ -853,6 +867,13 @@ class KlasikalController extends Controller
                 ->join('v_kamar as vk', 'vk.usroh_id', '=', 'uoc.Usroh_Id')
                 ->join('v_resident as vr', 'vr.kamar_id', '=', 'vk.id')
                 ->join('v_mahasiswa as vm', 'vm.id', '=', 'vr.mahasiswa_id')
+                ->join('v_usroh as vu', 'vk.usroh_id', '=', 'vu.id')
+                ->join('v_model_has_roles as vmhr', function ($join) {
+                    $join->on('vr.id', '=', 'vmhr.model_id')
+                        ->where('vmhr.model_type', 'App\Models\Resident');
+                })
+                ->join('v_roles as vrs', 'vrs.id', '=', 'vmhr.role_id')
+                ->where('vrs.name', 'Resident')
                 ->where('Mstr_Course_Offered.Course_Offered_Id', $request->Course_Offered_Id)
                 ->where('vr.tahun_ajaran_id', $request->Angkatan_Id)
                 ->where('vr.status_resident', 1)
@@ -950,6 +971,13 @@ class KlasikalController extends Controller
                 ->join('v_kamar as vk', 'vk.usroh_id', '=', 'uoc.Usroh_Id')
                 ->join('v_resident as vr', 'vr.kamar_id', '=', 'vk.id')
                 ->join('v_mahasiswa as vm', 'vm.id', '=', 'vr.mahasiswa_id')
+                ->join('v_usroh as vu', 'vk.usroh_id', '=', 'vu.id')
+                ->join('v_model_has_roles as vmhr', function ($join) {
+                    $join->on('vr.id', '=', 'vmhr.model_id')
+                        ->where('vmhr.model_type', 'App\Models\Resident');
+                })
+                ->join('v_roles as vrs', 'vrs.id', '=', 'vmhr.role_id')
+                ->where('vrs.name', 'Resident')
                 ->where('Mstr_Course_Offered.Course_Offered_Id', $request->Course_Offered_Id)
                 ->where('vr.tahun_ajaran_id', $request->Angkatan_Id)
                 ->where('vr.status_resident', 1)

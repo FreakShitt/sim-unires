@@ -253,7 +253,7 @@ class KegiatanController extends Controller
 
     public function updateSesi(Request $request)
     {
- 
+
         $request->validate([
             'Nama_Sesi' => 'required',
             'Jam' => 'required',
@@ -276,6 +276,7 @@ class KegiatanController extends Controller
 
     public function destroySesi(Request $request)
     {
+        Log::info($request->id);
         Pembinaan_Softskill_Sesi::where('Pembinaan_Softskill_Sesi_Id', $request->id)->delete();
         return response()->json([
             'success' => true,
@@ -325,6 +326,7 @@ class KegiatanController extends Controller
 
     public function deletePanitiaSoftSkill(Request $request)
     {
+        Log::info($request->id);
         Pembinaan_Softskill_Panitia::where('Pembinaan_Softskill_Panitia_Id', $request->id)->delete();
         return response()->json([
             'success' => true,
@@ -395,6 +397,13 @@ class KegiatanController extends Controller
                     $join->on('prk.nim', '=', DB::raw('mh.nim COLLATE utf8mb4_unicode_ci'))
                         ->where('prk.Pembinaan_Softskill_Sesi_Id', '=', $pembinaanSoftskillSesiId);
                 })
+                ->join('v_usroh as vu', 'kr.usroh_id', '=', 'vu.id')
+                ->join('v_model_has_roles as vmhr', function ($join) {
+                    $join->on('v_resident.id', '=', 'vmhr.model_id')
+                        ->where('vmhr.model_type', 'App\Models\Resident');
+                })
+                ->join('v_roles as vrs', 'vrs.id', '=', 'vmhr.role_id')
+                ->where('vrs.name', 'Resident')
                 ->where('kr.usroh_id', $usrohId)
                 ->orderBy('mh.nama', 'ASC')
                 ->get();

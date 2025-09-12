@@ -240,6 +240,13 @@
                     }
                 },
                 {
+                    field: "Dosen_Moodle_Id",
+                    title: "Moodle Id",
+                    headerAttributes: {
+                        style: "text-align: center"
+                    }
+                },
+                {
                     headerTemplate: "<span class='k-icon k-i-gear'></span>",
                     headerAttributes: {
                         class: "table-header-cell",

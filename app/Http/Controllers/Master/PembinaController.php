@@ -40,6 +40,8 @@ class PembinaController extends Controller
                 'm.email',
                 'm.user_moodle_id',
                 'm.nim',
+                'ro.name as role_name',
+                'u.usroh as usroh',
             )
             ->get();
 

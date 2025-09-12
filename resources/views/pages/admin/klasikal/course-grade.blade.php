@@ -338,8 +338,6 @@
                     },
                 },
                 pageSize: 10,
-                serverPaging: true,
-                serverSorting: true
             });
 
             detailRow.find(".usrohGrid").kendoGrid({

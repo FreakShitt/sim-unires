@@ -309,7 +309,7 @@
                         },
                         {
                             field: "hadir",
-                            title: "Hadir",
+                            title: "Selesai",
                             width: "80px",
                             template: function(dataItem) {
                                 console.log(dataItem.hadir);

@@ -75,6 +75,12 @@ class MasterController extends Controller
         return response()->json($dosen);
     }
 
+    public function getDosenNew(Request $request)
+    {
+        $dosen = Dosen::select('Dosen_Id', 'Nama')->get();
+        return response()->json($dosen);
+    }
+
     public function getCourseOffered(Request $request)
     {
         if ($request->termyear != null && $request->Angkatan_Id != null && $request->Index_Class_Id != null && $request->Gender != null) {

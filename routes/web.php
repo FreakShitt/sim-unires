@@ -43,6 +43,7 @@ Route::middleware(['auth'])->group(function () {
             Route::get('getTypeResident', [MasterController::class, 'getTypeResident'])->name('master.getTypeResident');
             Route::get('getKegiatan', [MasterController::class, 'getKegiatan'])->name('master.getKegiatan');
             Route::get('getPembina', [MasterController::class, 'getResidentRoleNim'])->name('master.getPembina');
+            Route::get('getDosenNew', [MasterController::class, 'getDosenNew'])->name('master.getDosenNew');
 
             Route::prefix('dashboard-data')->group(function () {
                 Route::get('/data-resident', [DashboardController::class, 'dataResident'])->name('data.resident');
@@ -103,22 +104,7 @@ Route::middleware(['auth'])->group(function () {
                 Route::post('/delete', [DosenController::class, 'deleteCourseDosen'])->name('master.course-dosen.delete');
             });
 
-            Route::prefix('resident')->group(function () {
-                Route::get('/', [MahasiswaController::class, 'index'])->name('resident.mahasiswa');
-                Route::get('/data', [MahasiswaController::class, 'getDataMahasiswa'])->name('resident.mahasiswa.data');
-                Route::post('/update', [MahasiswaController::class, 'UpdateDataMahasiswa'])->name('resident.mahasiswa.update');
-                Route::get('/syncmahasiswaall', [MahasiswaController::class, 'syncMahasiswaAll'])->name('resident.mahasiswa.syncmahasiswaall');
-                Route::get('/syncmahasiswa1', [MahasiswaController::class, 'syncMahasiswa1'])->name('resident.mahasiswa.syncmahasiswa1');
-                Route::get('/check-sync-status', [MahasiswaController::class, 'checkSyncStatus'])->name('resident.mahasiswa.checksyncstatus');
 
-                Route::get('/getPageMahasiswaOffered', [MahasiswaController::class, 'getPageMahasiswaOffered'])->name('resident.mahasiswa.getPageMahasiswaOffered');
-                Route::get('/ringkasanOffered', [MahasiswaController::class, 'ringkasanOffered'])->name('resident.mahasiswa.ringkasanOffered');
-                Route::get('/detailOffered', [MahasiswaController::class, 'detailOffered'])->name('resident.mahasiswa.detailOffered');
-
-                Route::get('/getPageMahasiswaKaderisasi', [MahasiswaController::class, 'getPageMahasiswaKaderisasi'])->name('resident.mahasiswa.getPageMahasiswaKaderisasi');
-                Route::get('/ringkasanKaderisasiResident', [MahasiswaController::class, 'ringkasanKaderisasiResident'])->name('resident.mahasiswa.ringkasanKaderisasiResident');
-                Route::get('/detailKaderisasiResident', [MahasiswaController::class, 'detailKaderisasiResident'])->name('resident.mahasiswa.detailKaderisasiResident');
-            });
 
             Route::prefix('pembinaan')->group(function () {
                 Route::get('/', [PembinaController::class, 'index'])->name('master.pembinaan');
@@ -132,13 +118,29 @@ Route::middleware(['auth'])->group(function () {
                 Route::post('/storeCoursePembina', [PembinaController::class, 'storeCoursePembina'])->name('master.pembinaan-course.storeCoursePembina');
                 Route::get('/enrollPembinaan', [PembinaController::class, 'enrollPembina'])->name('master.dosen.enrollPembinaan');
                 Route::post('/deletePembinaan', [PembinaController::class, 'deletePembina'])->name('master.dosen.deletePembinaan');
-                
             });
+        });
+
+        Route::prefix('resident')->group(function () {
+            Route::get('/page', [MahasiswaController::class, 'index'])->name('resident.mahasiswa');
+            Route::get('/data', [MahasiswaController::class, 'getDataMahasiswa'])->name('resident.mahasiswa.data');
+            Route::post('/update', [MahasiswaController::class, 'UpdateDataMahasiswa'])->name('resident.mahasiswa.update');
+            Route::get('/syncmahasiswaall', [MahasiswaController::class, 'syncMahasiswaAll'])->name('resident.mahasiswa.syncmahasiswaall');
+            Route::get('/syncmahasiswa1', [MahasiswaController::class, 'syncMahasiswa1'])->name('resident.mahasiswa.syncmahasiswa1');
+            Route::get('/check-sync-status', [MahasiswaController::class, 'checkSyncStatus'])->name('resident.mahasiswa.checksyncstatus');
+
+            Route::get('/getPageMahasiswaOffered', [MahasiswaController::class, 'getPageMahasiswaOffered'])->name('resident.mahasiswa.getPageMahasiswaOffered');
+            Route::get('/ringkasanOffered', [MahasiswaController::class, 'ringkasanOffered'])->name('resident.mahasiswa.ringkasanOffered');
+            Route::get('/detailOffered', [MahasiswaController::class, 'detailOffered'])->name('resident.mahasiswa.detailOffered');
+
+            Route::get('/getPageMahasiswaKaderisasi', [MahasiswaController::class, 'getPageMahasiswaKaderisasi'])->name('resident.mahasiswa.getPageMahasiswaKaderisasi');
+            Route::get('/ringkasanKaderisasiResident', [MahasiswaController::class, 'ringkasanKaderisasiResident'])->name('resident.mahasiswa.ringkasanKaderisasiResident');
+            Route::get('/detailKaderisasiResident', [MahasiswaController::class, 'detailKaderisasiResident'])->name('resident.mahasiswa.detailKaderisasiResident');
         });
 
         Route::prefix('program')->group(function () {
             Route::prefix('klasikal')->group(function () {
-                Route::get('/', [KlasikalController::class, 'pageCourseEnroll'])->name('program.klasikal');
+                Route::get('/page', [KlasikalController::class, 'pageCourseEnroll'])->name('program.klasikal');
                 Route::get('/data', [KlasikalController::class, 'getDataCourseEnrroll'])->name('program.klasikal.data');
                 Route::get('/data-resident', [KlasikalController::class, 'getDataResidentCourse'])->name('program.klasikal.data-resident');
                 Route::post('/update-shortname', [KlasikalController::class, 'updateShortname'])->name('program.klasikal.update-shortname');
@@ -159,7 +161,7 @@ Route::middleware(['auth'])->group(function () {
             });
 
             Route::prefix('mentoring')->group(function () {
-                Route::get('/', [MentoringController::class, 'index'])->name('program.mentoring');
+                Route::get('/page', [MentoringController::class, 'index'])->name('program.mentoring');
                 Route::post('/createMentoring', [MentoringController::class, 'createMentoring'])->name('program.mentoring.createMentoring');
                 Route::get('/dataMentoring', [MentoringController::class, 'getDataMentoring'])->name('program.mentoring.dataMentoring');
                 Route::post('/updateMentoring', [MentoringController::class, 'updateMentoring'])->name('program.mentoring.updateMentoring');
@@ -174,7 +176,7 @@ Route::middleware(['auth'])->group(function () {
             });
 
             Route::prefix('kegiatan')->group(function () {
-                Route::get('/', [KegiatanController::class, 'index'])->name('program.kegiatan');
+                Route::get('/page', [KegiatanController::class, 'index'])->name('program.kegiatan');
                 Route::post('/createKegiatan', [KegiatanController::class, 'createSoftkill'])->name('program.kegiatan.createKegiatan');
                 Route::get('/dataKegiatan', [KegiatanController::class, 'getDataSoftskill'])->name('program.kegiatan.dataKegiatan');
                 Route::post('/updateKegiatan', [KegiatanController::class, 'updateSoftkill'])->name('program.kegiatan.updateKegiatan');
