@@ -37,6 +37,8 @@
                         href="{{ route('master.dosen') }}">Dosen</a>
                     <a class="collapse-item {{ request()->is('*master.course*') ? 'active' : '' }}"
                         href="{{ route('master.course') }}">Course</a>
+                    <a class="collapse-item {{ request()->is('*master.course-offered*') ? 'active' : '' }}"
+                        href="{{ route('master.course-offered') }}">Offered Course</a>
                     <a class="collapse-item {{ request()->is('*master.course-dosen*') ? 'active' : '' }}"
                         href="{{ route('master.course-dosen') }}">Dosen - Course</a>
                     <a class="collapse-item {{ request()->is('*master.pembinaan-course*') ? 'active' : '' }}"

@@ -64,7 +64,15 @@ Route::middleware(['auth'])->group(function () {
             });
 
             Route::prefix('course')->group(function () {
-                Route::get('/', [CourseController::class, 'index'])->name('master.course');
+                Route::get('/', [CourseController::class, 'pageCourse'])->name('master.course');
+                Route::get('/data', [CourseController::class, 'pageMstrCourse'])->name('master.course-mstr.data');
+                Route::post('/store', [CourseController::class, 'storeMstrCourse'])->name('master.course-mstr.store');
+                Route::post('/update', [CourseController::class, 'updateMstrCourse'])->name('master.course-mstr.update');
+                Route::post('/delete', [CourseController::class, 'deleteMstrCourse'])->name('master.course-mstr.delete');
+            });
+
+            Route::prefix('course-offered')->group(function () {
+                Route::get('/', [CourseController::class, 'index'])->name('master.course-offered');
                 Route::get('/data', [CourseController::class, 'getDataCourse'])->name('master.course.data');
                 Route::get('/data-course', [CourseController::class, 'getDataCourse'])->name('master.course.data-course');
                 Route::post('/store', [CourseController::class, 'createDataCourse'])->name('master.course.store');

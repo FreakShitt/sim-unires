@@ -1,25 +1,6 @@
 @extends('layouts.app')
 @section('content')
     <h1 class="h3 mb-4 text-gray-800">Course Management</h1>
-    <div class="row">
-        <div class="col-md-2">
-            <label for="termyearSelect">Semester</label>
-        </div>
-        <div class="col-md-3">
-            <select id="termyearSelect" class="form-control">
-            </select>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-2">
-            <label for="angkatanSelect">Angkatan</label>
-        </div>
-        <div class="col-md-3">
-            <select id="angkatanSelect" class="form-control">
-            </select>
-        </div>
-    </div>
-    <hr class="sidebar-divider">
     <div id="dataCourse"></div>
 
     <script id="template" type="text/x-kendo-template">
@@ -33,120 +14,38 @@
 @push('js')
     <script type="text/x-kendo-template" id="editPopupTemplate">
         <div class="k-edit-label">
-            <label for="semester_id">Semester</label>
+            <label for="Course_Code">Kode Matakuliah</label>
         </div>
-        <div data-container-for="semester_id" class="k-edit-field">
-            <input type="text" class="k-input k-textbox" style="width:80%" name="semester_id" data-bind="value:semester_id" validationMessage="Field tidak boleh kosong" required>
-            <span class="k-invalid-msg" data-for="semester_id"></span>
-        </div>
-        <div class="k-edit-label">
-            <label for="Course_Id">Mata Kuliah</label>
-        </div>
-        <div data-container-for="Course_Id" class="k-edit-field">
-            <input type="text" class="k-input k-textbox" style="width:80%" name="Course_Id" data-bind="value:Course_Id" validationMessage="Field tidak boleh kosong" required>
-            <span class="k-invalid-msg" data-for="Course_Id"></span>
+        <div data-container-for="Course_Code" class="k-edit-field">
+            <input type="text" class="k-input k-textbox" style="width:80%" name="Course_Code" data-bind="value:Course_Code" validationMessage="Field tidak boleh kosong" required>
+            <span class="k-invalid-msg" data-for="Course_Code"></span>
         </div>
         <div class="k-edit-label">
-            <label for="Gender">Gender</label>
+            <label for="Name_Of_Course">Nama Matakuliah</label>
         </div>
-        <div data-container-for="Gender" class="k-edit-field">
-            <input type="text" class="k-input k-textbox" style="width:80%" name="Gender" data-bind="value:Gender" validationMessage="Field tidak boleh kosong" required>
-            <span class="k-invalid-msg" data-for="Gender"></span>
-        </div>
-        <div class="k-edit-label">
-            <label for="Index_Class_Id">Kelas</label>
-        </div>
-        <div data-container-for="Index_Class_Id" class="k-edit-field">
-            <input type="text" class="k-input k-textbox" style="width:80%" name="Index_Class_Id" data-bind="value:Index_Class_Id" validationMessage="Field tidak boleh kosong" required>
-            <span class="k-invalid-msg" data-for="Index_Class_Id"></span>
+        <div data-container-for="Name_Of_Course" class="k-edit-field">
+            <input type="text" class="k-input k-textbox" style="width:80%" name="Name_Of_Course" data-bind="value:Name_Of_Course" validationMessage="Field tidak boleh kosong" required>
+            <span class="k-invalid-msg" data-for="Name_Of_Course"></span>
         </div>
         <div class="k-edit-label">
-            <label for="Angkatan_Id">Angkatan</label>
+            <label for="Name_Of_English">Mata Kuliah Inggris</label>
         </div>
-        <div data-container-for="Angkatan_Id" class="k-edit-field">
-            <input type="text" class="k-input k-textbox" style="width:80%" name="Angkatan_Id" data-bind="value:Angkatan_Id" validationMessage="Field tidak boleh kosong" required>
-            <span class="k-invalid-msg" data-for="Angkatan_Id"></span>
-        </div>
-        <div class="k-edit-label">
-            <label for="Jml_Pertemuan">Jumlah Pertemuan</label>
-        </div>
-        <div data-container-for="Jml_Pertemuan" class="k-edit-field">
-            <input type="text" class="k-input k-textbox" style="width:80%" name="Jml_Pertemuan" data-bind="value:Jml_Pertemuan" validationMessage="Field tidak boleh kosong" required>
-            <span class="k-invalid-msg" data-for="Jml_Pertemuan"></span>
+        <div data-container-for="Name_Of_English" class="k-edit-field">
+            <input type="text" class="k-input k-textbox" style="width:80%" name="Name_Of_English" data-bind="value:Name_Of_English" validationMessage="Field tidak boleh kosong" required>
+            <span class="k-invalid-msg" data-for="Name_Of_English"></span>
         </div>
     </script>
     <script>
-        $("#termyearSelect").kendoDropDownList({
-            filter: "contains",
-            optionLabel: "Select Semester",
-            dataTextField: "label",
-            dataValueField: "value",
-            dataSource: {
-                transport: {
-                    read: function(options) {
-                        $.ajax({
-                            url: "{{ route('master.get-thajaran-term') }}",
-                            dataType: 'json',
-                            type: 'GET',
-                            success: function(res) {
-                                options.success(res);
-                            }
-                        })
-                    },
-                },
-            },
-            index: 0,
-            change: function() {
-                $("#angkatanSelect").kendoDropDownList({
-                    filter: "contains",
-                    optionLabel: "Select Angkatan",
-                    dataTextField: "tahun_ajaran",
-                    dataValueField: "id",
-                    dataSource: {
-                        transport: {
-                            read: function(options) {
-                                $.ajax({
-                                    url: "{{ route('master.get-angkatan') }}",
-                                    dataType: 'json',
-                                    type: 'GET',
-                                    success: function(res) {
-                                        options.success(res);
-                                    }
-                                })
-                            },
-                        },
-                    },
-                    index: 0,
-                    change: function() {
-                        onChangeSearchParameter();
-                    }
-                })
-            }
-        });
+
         var getDataCourse = new kendo.data.DataSource({
             transport: {
                 read: function(options) {
-                    var termyearDropdown = $("#termyearSelect").data("kendoDropDownList");
-                    var angkatanDropdown = $("#angkatanSelect").data("kendoDropDownList");
-                    var termyearValue = termyearDropdown ? termyearDropdown.value() : null;
-                    var angkatanValue = angkatanDropdown ? angkatanDropdown.value() : null;
-                    if (!termyearValue && !angkatanValue) {
-                        options.success({
-                            data: [],
-                            recordsTotal: 0
-                        });
-                        return;
-                    }
-
-                    options.data.termyear = termyearValue;
-                    options.data.angkatan_id = angkatanValue;
                     $.ajax({
-                        url: "{{ route('master.course.data') }}",
+                        url: "{{ route('master.course-mstr.data') }}",
                         type: "GET",
                         data: options.data,
                         dataType: "json",
                         success: function(res) {
-                            console.log(res);
                             options.success(res);
                         },
                         error: function(xhr, status, error) {
@@ -155,19 +54,13 @@
                     });
                 },
                 create: function(options) {
-                    var semesterDropdown = $("input[name='semester_id']").data("kendoDropDownList").value();
-                    var classDropdown = $("input[name='Index_Class_Id']").data("kendoDropDownList").value();
-                    var courseDropdown = $("input[name='Course_Id']").data("kendoDropDownList").value();
-                    var angkatanDropdown = $("input[name='Angkatan_Id']").data("kendoDropDownList").value();
                     $.ajax({
-                        url: "{{ route('master.course.store') }}",
+                        url: "{{ route('master.course-mstr.store') }}",
                         type: "POST",
                         data: {
-                            angkatan_id: angkatanDropdown,
-                            termyear: semesterDropdown,
-                            Index_Class_Id: classDropdown,
-                            Course_Id: courseDropdown,
-                            Jml_Pertemuan: options.data.Jml_Pertemuan,
+                            Course_Code: options.data.Course_Code,
+                            Name_Of_Course: options.data.Name_Of_Course,
+                            Name_Of_English: options.data.Name_Of_English,
                             _token: "{{ csrf_token() }}"
                         },
                         dataType: "json",
@@ -206,20 +99,14 @@
                     });
                 },
                 update: function(options) {
-                    var semesterDropdown = $("input[name='semester_id']").data("kendoDropDownList").value();
-                    var classDropdown = $("input[name='Index_Class_Id']").data("kendoDropDownList").value();
-                    var courseDropdown = $("input[name='Course_Id']").data("kendoDropDownList").value();
-                    var angkatanDropdown = $("input[name='Angkatan_Id']").data("kendoDropDownList").value();
                     $.ajax({
-                        url: "{{ route('master.course.update') }}",
+                        url: "{{ route('master.course-mstr.update') }}",
                         type: "POST",
                         data: {
-                            id: options.data.Course_Offered_Id,
-                            angkatan_id: angkatanDropdown,
-                            termyear: semesterDropdown,
-                            Index_Class_Id: classDropdown,
-                            Course_Id: courseDropdown,
-                            Jml_Pertemuan: options.data.Jml_Pertemuan,
+                            Course_Id: options.data.Course_Id,
+                            Course_Code: options.data.Course_Code,
+                            Name_Of_Course: options.data.Name_Of_Course,
+                            Name_Of_English: options.data.Name_Of_English,
                             _token: "{{ csrf_token() }}"
                         },
                         dataType: "json",
@@ -268,7 +155,7 @@
                 data: "data",
                 total: "recordsTotal",
                 model: {
-                    id: "Course_Offered_Id",
+                    id: "Course_Id",
                 }
             },
             pageSize: 10,
@@ -295,22 +182,8 @@
                     }
                 },
                 {
-                    field: "Name_Class",
-                    title: "Nama Kelas",
-                    headerAttributes: {
-                        style: "text-align: center"
-                    }
-                },
-                {
-                    field: "Name_Gender",
-                    title: "Jenis Kelas",
-                    headerAttributes: {
-                        style: "text-align: center"
-                    }
-                },
-                {
-                    field: "Jml_Pertemuan",
-                    title: "Jumlah Pertemuan",
+                    field: "Name_Of_English",
+                    title: "Nama Course Inggris",
                     headerAttributes: {
                         style: "text-align: center"
                     }
@@ -357,174 +230,6 @@
             edit: function(e) {
                 e.container.parent().find('.k-window-title')
                     .text(e.model.isNew() ? "Tambah Data" : "Edit Data");
-
-                e.container.find('input[name="semester_id"]').kendoDropDownList({
-                    filter: "contains",
-                    dataTextField: "label",
-                    dataValueField: "value",
-                    optionLabel: "--- Pilih Semester ---",
-                    dataSource: {
-                        transport: {
-                            read: function(options) {
-                                $.ajax({
-                                    url: "{{ route('master.get-thajaran-term') }}",
-                                    dataType: "json",
-                                    success: function(res) {
-                                        options.success(res);
-                                    }
-                                })
-                            }
-                        }
-                    }
-                });
-
-                e.container.find('input[name="Angkatan_Id"]').kendoDropDownList({
-                    filter: "contains",
-                    dataTextField: "tahun_ajaran",
-                    dataValueField: "id",
-                    optionLabel: "--- Pilih Angkatan ---",
-                    dataSource: {
-                        transport: {
-                            read: function(options) {
-                                $.ajax({
-                                    url: "{{ route('master.get-angkatan') }}",
-                                    dataType: "json",
-                                    success: function(res) {
-                                        options.success(res);
-                                    }
-                                })
-                            }
-                        }
-                    }
-                });
-
-                e.container.find('input[name="Course_Id"]').kendoDropDownList({
-                    filter: "contains",
-                    dataTextField: "Name_Of_Course",
-                    dataValueField: "Course_Id",
-                    optionLabel: "--- Pilih Course ---",
-                    dataSource: {
-                        transport: {
-                            read: function(options) {
-                                $.ajax({
-                                    url: "{{ route('master.get-course') }}",
-                                    dataType: "json",
-                                    success: function(res) {
-                                        options.success(res);
-                                    }
-                                })
-                            }
-                        }
-                    }
-                });
-
-                e.container.find('input[name="Gender"]').kendoDropDownList({
-                    filter: "contains",
-                    dataTextField: "Name_Gender",
-                    dataValueField: "Gender",
-                    optionLabel: "--- Pilih Gender ---",
-                    dataSource: {
-                        transport: {
-                            read: function(options) {
-                                $.ajax({
-                                    url: "{{ route('master.get-gender') }}",
-                                    dataType: "json",
-                                    success: function(res) {
-                                        options.success(res);
-                                    }
-                                })
-                            }
-                        }
-                    },
-                    change: function() {
-                        updateClassDropdown(this.value());
-                    }
-                });
-
-                e.container.find('input[name="Index_Class_Id"]').kendoDropDownList({
-                    filter: "contains",
-                    dataTextField: "Name_Class",
-                    dataValueField: "Index_Class_Id",
-                    optionLabel: "--- Pilih Kelas ---",
-                    enabled: false,
-                    dataSource: []
-                });
-
-                function updateClassDropdown(genderValue) {
-                    var classDropdown = e.container.find('input[name="Index_Class_Id"]').data(
-                        "kendoDropDownList");
-
-                    if (genderValue) {
-                        classDropdown.enable(true);
-                        classDropdown.setDataSource(new kendo.data.DataSource({
-                            transport: {
-                                read: function(options) {
-                                    $.ajax({
-                                        url: "{{ route('master.get-kelas') }}",
-                                        dataType: "json",
-                                        data: {
-                                            Gender: genderValue
-                                        },
-                                        success: function(res) {
-                                            options.success(res);
-                                        }
-                                    })
-                                }
-                            }
-                        }));
-                    } else {
-                        classDropdown.enable(false);
-                        classDropdown.value("");
-                        classDropdown.setDataSource([]);
-                    }
-                }
-
-                // Set values untuk edit mode
-                if (!e.model.isNew()) {
-                    setTimeout(function() {
-                        Promise.all([
-                            e.container.find('input[name="semester_id"]').data(
-                                "kendoDropDownList").dataSource.read(),
-                            e.container.find('input[name="Course_Id"]').data(
-                                "kendoDropDownList").dataSource.read(),
-                            e.container.find('input[name="Gender"]').data("kendoDropDownList")
-                            .dataSource.read()
-                        ]).then(function() {
-
-                            // Set semester - gabungkan Thajaran_Id dan Term_Id
-                            if (e.model.Thajaran_Id && e.model.Term_Id) {
-                                var semesterValue = e.model.Thajaran_Id + '/' + e.model.Term_Id;
-                                var semesterDdl = e.container.find('input[name="semester_id"]')
-                                    .data("kendoDropDownList");
-                                semesterDdl.value(semesterValue);
-                                console.log("Semester set:", semesterValue, "Text:", semesterDdl
-                                    .text());
-                            }
-
-                            // Set course
-                            if (e.model.Course_Id) {
-                                e.container.find('input[name="Course_Id"]').data(
-                                    "kendoDropDownList").value(e.model.Course_Id);
-                            }
-
-                            // Set gender dan trigger change untuk kelas
-                            if (e.model.Gender) {
-                                var genderDdl = e.container.find('input[name="Gender"]').data(
-                                    "kendoDropDownList");
-                                genderDdl.value(e.model.Gender);
-                                genderDdl.trigger('change');
-
-                                setTimeout(function() {
-                                    if (e.model.Index_Class_Id) {
-                                        e.container.find('input[name="Index_Class_Id"]')
-                                            .data("kendoDropDownList").value(e.model
-                                                .Index_Class_Id);
-                                    }
-                                }, 1000);
-                            }
-                        });
-                    }, 500);
-                }
             },
             dataBinding: function() {
                 record = (this.dataSource.page() - 1) * this.dataSource.pageSize();
@@ -547,10 +252,10 @@
             e.preventDefault();
 
             var dataItem = this.dataItem($(e.currentTarget).closest("tr"));
-            var id = dataItem.Course_Offered_Id;
+            var id = dataItem.Course_Id;
             confirmIt(`Yakin ingin hapus Course ${dataItem.Course_Code}?`, () => {
                 $.ajax({
-                    url: "{{ route('master.course.delete') }}",
+                    url: "{{ route('master.course-mstr.delete') }}",
                     type: "POST",
                     data: {
                         id: id,
