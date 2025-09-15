@@ -265,6 +265,10 @@
                                         type: "boolean",
                                         defaultValue: false
                                     },
+                                    tanggal: {
+                                        type: "datetime",
+                                        defaultValue: ""
+                                    },
                                     catatan: {
                                         type: "string",
                                         defaultValue: ""
@@ -323,6 +327,25 @@
                             sortable: false
                         },
                         {
+                            field: "tanggal",
+                            title: "Tanggal",
+                            width: "200px",
+                            editor: dateTimeBoxEditor,
+                            template: function(dataItem) {
+                                if (dataItem.tanggal) {
+                                    var date = new Date(dataItem.tanggal);
+                                    return date.toLocaleDateString('id-ID', {
+                                        year: 'numeric',
+                                        month: '2-digit',
+                                        day: '2-digit',
+                                        hour: '2-digit',
+                                        minute: '2-digit'
+                                    });
+                                }
+                                return "";
+                            },
+                            sortable: false
+                        }, {
                             field: "catatan",
                             title: "Catatan",
                             width: "250px",
@@ -384,6 +407,12 @@
 
             function textBoxEditor(container, options) {
                 $('<input type="text" class="k-input k-textbox form-control" placeholder="Tambahkan catatan..." />')
+                    .attr("name", options.field)
+                    .appendTo(container);
+            }
+
+            function dateTimeBoxEditor(container, options) {
+                $('<input type="datetime-local" class="k-input k-textbox form-control" />')
                     .attr("name", options.field)
                     .appendTo(container);
             }
@@ -453,11 +482,18 @@
                     var data = grid.dataSource.data();
                     var nama = "";
                     var catatan = "";
+                    var tanggal = "";
 
                     for (var i = 0; i < data.length; i++) {
                         if (data[i].nim == nim) {
                             nama = data[i].nama;
                             catatan = data[i].catatan || "";
+                            if (data[i].tanggal) {
+                                var dateObj = new Date(data[i].tanggal);
+                                tanggal = dateObj.toISOString();
+                            } else {
+                                tanggal = "";
+                            }
                             break;
                         }
                     }
@@ -466,7 +502,8 @@
                         nim: nim,
                         nama: nama,
                         hadir: isChecked,
-                        catatan: catatan
+                        catatan: catatan,
+                        tanggal: tanggal
                     });
 
                     console.log("Saving NIM:", nim, "Hadir:", isChecked);

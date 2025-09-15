@@ -255,7 +255,8 @@ class MentoringController extends Controller
                 'mh.nim',
                 'mh.nama',
                 DB::raw('COALESCE(prk.Is_Hadir, 0) as hadir'),
-                DB::raw('COALESCE(prk.Catatan, "") as catatan')
+                DB::raw('COALESCE(prk.Catatan, "") as catatan'),
+                'prk.Tanggal as tanggal',
             ])
                 ->join('v_mahasiswa as mh', 'mh.id', '=', 'v_resident.mahasiswa_id')
                 ->join('v_kamar as kr', 'kr.id', '=', 'v_resident.kamar_id')
@@ -303,7 +304,8 @@ class MentoringController extends Controller
                 'data' => 'required|array',
                 'data.*.nim' => 'required|string',
                 'data.*.hadir' => 'required',
-                'data.*.catatan' => 'nullable|string'
+                'data.*.catatan' => 'nullable|string',
+                'data.*.tanggal' => 'nullable',
             ]);
 
             $usrohId = $request->usroh_id;
@@ -332,6 +334,7 @@ class MentoringController extends Controller
                         'Catatan' => $catatan,
                         'updated_at' => now(),
                         'updated_by' => Session::get('user_data')['name'],
+                        'Tanggal' => $this->convertJsDateToMysql($data['tanggal'])
                     ]);
                     $updatedCount++;
                 } else {
@@ -342,6 +345,7 @@ class MentoringController extends Controller
                         'Is_Hadir' => $hadir,
                         'Catatan' => $catatan,
                         'created_by' => Session::get('user_data')['name'],
+                        'Tanggal' => $this->convertJsDateToMysql($data['tanggal'])
                     ]);
                     $savedCount++;
                 }
@@ -374,6 +378,22 @@ class MentoringController extends Controller
                 'success' => false,
                 'message' => 'Error saving attendance data: ' . $e->getMessage()
             ], 500);
+        }
+    }
+
+    private function convertJsDateToMysql($jsDateString)
+    {
+        if (empty($jsDateString)) {
+            return null;
+        }
+
+        try {
+            // Parse ISO string langsung
+            $carbonDate = \Carbon\Carbon::parse($jsDateString);
+            return $carbonDate->format('Y-m-d H:i:s');
+        } catch (\Exception $e) {
+            Log::error('Error parsing ISO date: ' . $e->getMessage());
+            return null;
         }
     }
 }
