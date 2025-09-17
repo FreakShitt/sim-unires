@@ -398,8 +398,8 @@
                     $("#gridInfo").html(
                         '<span class="attendance-summary">' +
                         'Total: <span class="badge badge-info">' + total + '</span> | ' +
-                        'Hadir: <span class="badge badge-success">' + hadir + '</span> | ' +
-                        'Tidak Hadir: <span class="badge badge-danger">' + tidak_hadir + '</span>' +
+                        'Selesai: <span class="badge badge-success">' + hadir + '</span> | ' +
+                        'Belum Selesai: <span class="badge badge-danger">' + tidak_hadir + '</span>' +
                         '</span>'
                     );
                 }
