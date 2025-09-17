@@ -155,11 +155,17 @@ class LoginController extends Controller
             }
 
             $role = $roleData->first();
-
+            $roleName = '';
+            if ($role->role_name != 'Admin') {
+                # code...
+                $roleName ='Tim Pembinaan';
+            } else {
+                $roleName = 'Admin';
+            }
             $userData = [
                 'name' => $name,
                 'role_id' => $role->role_id,
-                'role_name' => $role->role_name,
+                'role_name' => $roleName,
                 'is_logged_in' => true,
                 'usroh_list' => $roleData->map(function ($item) {
                     return [
