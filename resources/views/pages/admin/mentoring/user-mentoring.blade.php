@@ -121,7 +121,7 @@
                     </button>
                 </div>
                 <button id="btnSave" class="btn btn-primary" disabled>
-                    <i class="fas fa-save mr-1"></i>Save Kehadiran
+                    <i class="fas fa-save mr-1"></i>Save
                 </button>
             </div>
         </div>
