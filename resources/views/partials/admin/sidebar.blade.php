@@ -36,13 +36,13 @@
                     <a class="collapse-item {{ request()->is('*master.dosen*') ? 'active' : '' }}"
                         href="{{ route('master.dosen') }}">Dosen</a>
                     <a class="collapse-item {{ request()->is('*master.course*') ? 'active' : '' }}"
-                        href="{{ route('master.course') }}">Course</a>
+                        href="{{ route('master.course') }}">Mata Kuliah</a>
                     <a class="collapse-item {{ request()->is('*master.course-offered*') ? 'active' : '' }}"
-                        href="{{ route('master.course-offered') }}">Offered Course</a>
+                        href="{{ route('master.course-offered') }}">Mata Kuliah Tersedia</a>
                     <a class="collapse-item {{ request()->is('*master.course-dosen*') ? 'active' : '' }}"
-                        href="{{ route('master.course-dosen') }}">Dosen - Course</a>
+                        href="{{ route('master.course-dosen') }}">Dosen - Mata Kuliah</a>
                     <a class="collapse-item {{ request()->is('*master.pembinaan-course*') ? 'active' : '' }}"
-                        href="{{ route('master.pembinaan-course') }}">Pembina - Course</a>
+                        href="{{ route('master.pembinaan-course') }}">Asisten - Mata Kuliah</a>
                 </div>
             </div>
         </li>
@@ -68,16 +68,16 @@
         <a class="nav-link" href="#" data-toggle="collapse" data-target="#klasikal" aria-expanded="{{ request()->is('admin/program/klasikal/*') ? 'true' : 'false' }}"
             aria-controls="Klasikal">
             <i class="fas fa-university"></i>
-            <span>Program Klasikal</span>
+            <span>Program Klasikal Taklim</span>
         </a>
         <div id="klasikal" class="collapse {{ request()->is('admin/program/klasikal/*') ? 'show' : '' }}" aria-labelledby="fulltime" data-parent="#accordionSidebar">
             <div class="bg-white ml-3 py-1 collapse-inner rounded">
                 <a class="collapse-item  {{ request()->is('*program.klasikal*') ? 'active' : '' }}"
-                    href="{{ route('program.klasikal') }}">Enroll Course</a>
+                    href="{{ route('program.klasikal') }}">Daftarkan Mata Kuliah</a>
                 <a class="collapse-item  {{ request()->is('*program.klasikal.course-presence*') ? 'active' : '' }}"
-                    href="{{ route('program.klasikal.course-presence') }}">Course Presence</a>
+                    href="{{ route('program.klasikal.course-presence') }}">Presensi Mata Kuliah</a>
                 <a class="collapse-item  {{ request()->is('*program.klasikal.course-grade*') ? 'active' : '' }}"
-                    href="{{ route('program.klasikal.course-grade') }}">Course Grade</a>
+                    href="{{ route('program.klasikal.course-grade') }}">Nilai Mata Kuliah</a>
             </div>
         </div>
     </li>

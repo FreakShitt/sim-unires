@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('content')
-    <h1 class="h3 mb-4 text-gray-800">Course Management</h1>
+    <h1 class="h3 mb-4 text-gray-800">Mata Kuliah Management</h1>
     <div id="dataCourse"></div>
 
     <script id="template" type="text/x-kendo-template">
