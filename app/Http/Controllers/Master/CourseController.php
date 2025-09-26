@@ -120,7 +120,7 @@ class CourseController extends Controller
             //throw $th;
             return response()->json([
                 'success' => false,
-                'message' => 'Data gagal dihapus'
+                'message' => 'Data yang berkaitan perlu di hapus',
             ]);
         }
     }

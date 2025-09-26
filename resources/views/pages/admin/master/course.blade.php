@@ -267,12 +267,12 @@
                             showToast('success', res.message || 'Data berhasil dihapus!');
                             onChangeSearchParameter();
                         } else {
-                            showToast('error', res.message || "Gagal hapus data");
+                            showToast('error', res.message || "Gagal hapus data: check apakah ada data yang berkaitan");
                         }
                     },
                     error: function(xhr, status, error) {
                         console.error('Delete error:', xhr.responseText);
-                        showToast('error', "Gagal hapus data: " + error);
+                        showToast('error', "Gagal hapus data: check apakah ada data yang berkaitan ");
                     }
                 });
             });
