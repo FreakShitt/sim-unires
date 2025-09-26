@@ -250,11 +250,20 @@ class CourseController extends Controller
 
     public function deleteDataCourse(Request $request)
     {
-        $course = Course_Offered::find($request->id);
-        $course->delete();
-        return response()->json([
-            'success' => true,
-            'message' => 'Data berhasil dihapus'
-        ]);
+        try {
+            //code...
+            $course = Course_Offered::find($request->id);
+            $course->delete();
+            return response()->json([
+                'success' => true,
+                'message' => 'Data berhasil dihapus'
+            ]);
+        } catch (\Throwable $th) {
+            //throw $th;
+            return response()->json([
+                'success' => false,
+                'message' => 'Data yang berkaitan perlu di hapus',
+            ], 500);
+        }
     }
 }

@@ -548,7 +548,7 @@
 
             var dataItem = this.dataItem($(e.currentTarget).closest("tr"));
             var id = dataItem.Course_Offered_Id;
-            confirmIt(`Yakin ingin hapus Course ${dataItem.Course_Code}?`, () => {
+            confirmIt(`Yakin ingin hapus Course, Akan menghapus semua data yang berkaitan ${dataItem.Course_Code}?`, () => {
                 $.ajax({
                     url: "{{ route('master.course.delete') }}",
                     type: "POST",
@@ -567,7 +567,7 @@
                     },
                     error: function(xhr, status, error) {
                         console.error('Delete error:', xhr.responseText);
-                        showToast('error', "Gagal hapus data: " + error);
+                        showToast('error', "Gagal hapus data: check apakah ada data yang berkaitan ");
                     }
                 });
             });

@@ -150,13 +150,22 @@ class DosenController extends Controller
 
     public function deleteCourseDosen(Request $request)
     {
-        $dosen = Dosen_Course::find($request->id);
-        $dosen->delete();
+        try {
+            //code...
+            $dosen = Dosen_Course::find($request->id);
+            $dosen->delete();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Data berhasil dihapus',
-        ]);
+            return response()->json([
+                'success' => true,
+                'message' => 'Data berhasil dihapus',
+            ]);
+        } catch (\Throwable $th) {
+            //throw $th;
+            return response()->json([
+                'success' => false,
+                'message' => 'Data gagal dihapus, data yang berkaitan perlu dihapus',
+            ]);
+        }
     }
 
     public function syncDosen(Request $request)
