@@ -10816,7 +10816,7 @@ a:focus {
 
 /* image login */
 .bg-login-image {
-  background: url("../img/login.jpg");
+  background: url("../img/unires-login.png");
   background-position: center;
   background-size: cover;
 }
