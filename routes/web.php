@@ -48,9 +48,14 @@ Route::middleware(['auth'])->group(function () {
             Route::prefix('dashboard-data')->group(function () {
                 Route::get('/data-resident', [DashboardController::class, 'dataResident'])->name('data.resident');
                 Route::get('/data-monitoring', [DashboardController::class, 'getDataMonitoring'])->name('data.monitoring');
+                Route::get('/data-fakultas', [DashboardController::class, 'getDataFakultas'])->name('data.fakultas');
                 Route::get('/data-kaderisasi', [DashboardController::class, 'getDataKaderisasi'])->name('data.kaderisasi');
                 Route::get('/data-klasikal', [DashboardController::class, 'getDataKlasikal'])->name('data.klasikal');
                 Route::get('/getDataTableKlasikal', [DashboardController::class, 'getDataTableKlasikal'])->name('data.klasikal.table');
+                Route::get('/analisis-kehadiran', [DashboardController::class, 'getAnalisisKehadiran'])->name('data.analisis.kehadiran');
+                Route::get('/analisis-nilai', [DashboardController::class, 'getAnalisisNilai'])->name('data.analisis.nilai');
+                Route::get('/capaian-mentoring', [DashboardController::class, 'getCapaianMentoring'])->name('data.capaian.mentoring');
+                Route::get('/detail-kehadiran', [DashboardController::class, 'getDetailKehadiranMahasiswa'])->name('data.detail.kehadiran');
             });
 
             Route::prefix('users')->group(function () {

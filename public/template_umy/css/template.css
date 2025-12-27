@@ -9689,6 +9689,7 @@ a:focus {
   background-color: #f8f9fc;
   width: 100%;
   overflow-x: hidden;
+  margin-left: 6.5rem;
 }
 
 #wrapper #content-wrapper #content {
@@ -10295,6 +10296,11 @@ a:focus {
 .sidebar {
     width: 6.5rem;
     min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    overflow-y: auto;
 }
 
 .sidebar .nav-item {
@@ -10413,6 +10419,10 @@ a:focus {
   overflow: hidden;
 }
 
+body.sidebar-toggled #wrapper #content-wrapper {
+  margin-left: 0;
+}
+
 .sidebar.toggled #sidebarToggle::after {
   content: '\f105';
   font-family: 'Font Awesome 5 Free';
@@ -10453,6 +10463,9 @@ a:focus {
 @media (min-width: 768px) {
   .sidebar {
     width: 14rem !important;
+  }
+  #wrapper #content-wrapper {
+    margin-left: 14rem;
   }
   .sidebar .nav-item .collapse {
     position: relative;
@@ -10517,6 +10530,9 @@ a:focus {
   .sidebar.toggled {
     overflow: visible;
     width: 6.5rem !important;
+  }
+  body.sidebar-toggled #wrapper #content-wrapper {
+    margin-left: 6.5rem;
   }
   .sidebar.toggled .nav-item .collapse {
     position: absolute;
